@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDN Cibarani 2 - Belajar, Bermain, Berprestasi!</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #facc15;
+      --accent-hover: #eab308;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header & Nav */
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-badge {
+      width: 42px; height: 42px;
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 800;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .brand-title { font-weight: 800; font-size: 18px; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: #bfdbfe; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; }
+    nav a:hover { color: var(--accent); }
+    .btn-admin-nav {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .btn-admin-nav:hover { background: var(--accent); color: var(--primary); border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 72px 20px 96px;
+      text-align: center;
+    }
+    .badge-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #172554;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: #dbeafe; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #172554;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: -48px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.06);
+      text-align: center;
+    }
+    .stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-title { font-size: 26px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .visi-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .visi-box h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--primary-light); margin-bottom: 6px; }
+    .visi-box ul { padding-left: 18px; font-size: 14px; }
+    .visi-box li { margin-bottom: 8px; }
+
+    /* News & Teachers */
+    .news-date { font-size: 12px; color: var(--primary-light); font-weight: 700; margin-bottom: 4px; }
+    .teacher-role {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* PPDB Form */
+    .ppdb-wrap {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 20px 24px;
+      font-size: 14px;
+    }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      margin-top: 32px;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Modal & Admin Panel */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .admin-panel {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      margin: 24px auto;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(30,58,138,0.12);
+    }
+    .admin-panel.active { display: block; }
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .list-item-admin {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+    }
+    @media (max-width: 768px) {
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo-badge">SD</div>
+        <div>
+          <div class="brand-title" id="disp-school-name">SDN CIBARANI 2</div>
+          <div class="brand-sub" id="disp-school-sub">Kec. Cisata, Kab. Pandeglang</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#berita">Berita</a>
+        <a href="#guru">Guru &amp; Staf</a>
+        <a href="#ppdb">SPMB / PPDB</a>
+        <button class="btn-admin-nav" id="nav-admin-btn" onclick="openLoginModal()">Login Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard (Muncul setelah login) -->
+  <div class="container">
+    <div id="admin-panel" class="admin-panel">
+      <div class="admin-header">
+        <div>
+          <h2 style="color:var(--primary); font-size:20px;">Panel Pengelola Website (Admin)</h2>
+          <p style="font-size:13px; color:var(--muted);">Login sebagai: <strong id="logged-user-label">admin_cibarani2</strong></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-sm btn-success" onclick="downloadUpdatedHTML()">Unduh HTML Terbaru</button>
+          <button class="btn-sm btn-danger" onclick="logoutAdmin()">Keluar Admin</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-profil', this)">Profil &amp; Visi Misi</button>
+        <button class="tab-btn" onclick="switchTab('tab-berita', this)">Kelola Berita</button>
+        <button class="tab-btn" onclick="switchTab('tab-guru', this)">Guru &amp; Staf</button>
+        <button class="tab-btn" onclick="switchTab('tab-ppdb', this)">Pengaturan PPDB &amp; Pendaftar</button>
+        <button class="tab-btn" onclick="switchTab('tab-akun', this)">Ganti Username &amp; Password</button>
+      </div>
+
+      <!-- Tab Profil -->
+      <div id="tab-profil" class="tab-pane active">
+        <div class="grid-2">
+          <div>
+            <div class="form-group">
+              <label>Nama Sekolah</label>
+              <input type="text" id="edit-name" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Tagline / Slogan Hero</label>
+              <input type="text" id="edit-tagline" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Deskripsi Profil Sekolah</label>
+              <textarea id="edit-desc" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Alamat Lengkap</label>
+              <input type="text" id="edit-address" class="form-control">
+            </div>
+          </div>
+          <div>
+            <div class="form-group">
+              <label>Visi Sekolah</label>
+              <textarea id="edit-visi" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Misi Sekolah (pisahkan tiap poin dengan baris baru)</label>
+              <textarea id="edit-misi" class="form-control" rows="5"></textarea>
+            </div>
+            <button class="btn-primary" onclick="saveProfileData()">Simpan Perubahan Profil</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Berita -->
+      <div id="tab-berita" class="tab-pane">
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-bottom:10px;">Tambah Berita / Pengumuman Baru</h4>
+            <div class="form-group">
+              <label>Judul Berita</label>
+              <input type="text" id="news-title" class="form-control" placeholder="Contoh: Kegiatan Pramuka Sabtu Pagi">
+            </div>
+            <div class="form-group">
+              <label>Tanggal</label>
+              <input type="date" id="news-date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Isi Singkat Berita</label>
+              <textarea id="news-body" class="form-control" rows="3" placeholder="Tulis ringkasan kegiatan..."></textarea>
+            </div>
+            <button class="btn-primary" onclick="addNews()">Publikasikan Berita</button>
+          </div>
+          <div>
+            <h4 style="margin-bottom:10px;">Daftar Berita Terpasang</h4>
+            <div id="admin-news-list">
+        <div class="list-item-admin">
+          <div><strong>Pelaksanaan Projek Penguatan Profil Pelajar Pancasila (P5)</strong><br><small style="color:var(--muted);">2026-11-15</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteNews(1)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Pembiasaan Literasi Pagi Sebelum Jam Pelajaran</strong><br><small style="color:var(--muted);">2026-11-02</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteNews(2)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Latihan Rutin Ekstrakurikuler Pramuka</strong><br><small style="color:var(--muted);">2026-10-24</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteNews(3)">Hapus</button>
+        </div>
+      </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Guru -->
+      <div id="tab-guru" class="tab-pane">
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-bottom:10px;">Tambah Data Guru / Staf</h4>
+            <div class="form-group">
+              <label>Nama Lengkap &amp; Gelar</label>
+              <input type="text" id="teacher-name" class="form-control" placeholder="Contoh: Siti Aminah, S.Pd.">
+            </div>
+            <div class="form-group">
+              <label>Jabatan / Mengajar</label>
+              <input type="text" id="teacher-role" class="form-control" placeholder="Contoh: Guru Kelas 1">
+            </div>
+            <button class="btn-primary" onclick="addTeacher()">Tambah ke Daftar</button>
+          </div>
+          <div>
+            <h4 style="margin-bottom:10px;">Daftar Pendidik &amp; Tenaga Kependidikan</h4>
+            <div id="admin-teacher-list">
+        <div class="list-item-admin">
+          <div><strong>Ani Ochtoviyani, S.Pd</strong><br><small style="color:var(--muted);">Guru Kelas 1</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796219677969)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Yati Ruyati, S.Pd</strong><br><small style="color:var(--muted);">Guru Kelas 2</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796219715419)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Tiya Listiyani, S.Pd</strong><br><small style="color:var(--muted);">Guru Kelas 3</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796219769694)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Robi Binur, S.Pd</strong><br><small style="color:var(--muted);">Guru Kelas 4</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796219799965)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Efi Hanafi, S.Pd.SD</strong><br><small style="color:var(--muted);">Guru Kelas 5</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796219823377)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Asep Saefullah, S.S</strong><br><small style="color:var(--muted);">Guru Kelas 6</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796219857279)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Fikri Evriyandi, S.Pd</strong><br><small style="color:var(--muted);">Guru Mapel PJOK</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796219933993)">Hapus</button>
+        </div>
+      
+        <div class="list-item-admin">
+          <div><strong>Lina Herlina, S.Ag</strong><br><small style="color:var(--muted);">Plt. Kepala Sekolah SDN Cibarani 2</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(1796220005121)">Hapus</button>
+        </div>
+      </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab PPDB -->
+      <div id="tab-ppdb" class="tab-pane">
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-bottom:10px;">Pengaturan Kontak Panitia PPDB</h4>
+            <div class="form-group">
+              <label>Nomor WhatsApp Tujuan (format 628...)</label>
+              <input type="text" id="edit-wa" class="form-control" placeholder="6285281173515">
+            </div>
+            <div class="form-group">
+              <label>Keterangan Pendaftaran</label>
+              <textarea id="edit-ppdb-info" class="form-control" rows="3"></textarea>
+            </div>
+            <button class="btn-primary" onclick="savePPDBSettings()">Simpan Pengaturan PPDB</button>
+          </div>
+          <div>
+            <h4 style="margin-bottom:10px;">Data Calon Siswa yang Mendaftar via Form</h4>
+            <div id="admin-registrants-list"><p style="font-size:13px; color:var(--muted);">Belum ada pendaftar baru.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Ganti Username & Password -->
+      <div id="tab-akun" class="tab-pane">
+        <div style="max-width:420px;">
+          <h4 style="margin-bottom:12px;">Ubah Kredensial Login Admin</h4>
+          <div class="form-group">
+            <label>Username Baru</label>
+            <input type="text" id="new-username" class="form-control" placeholder="Masukkan username baru">
+          </div>
+          <div class="form-group">
+            <label>Password Baru</label>
+            <input type="password" id="new-password" class="form-control" placeholder="Minimal 6 karakter">
+          </div>
+          <div class="form-group">
+            <label>Konfirmasi Password Baru</label>
+            <input type="password" id="confirm-password" class="form-control" placeholder="Ulangi password baru">
+          </div>
+          <button class="btn-primary" onclick="updateCredentials()">Simpan Username &amp; Password Baru</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="hero">
+    <div class="container">
+      <span class="badge-pill">AKREDITASI B • NPSN: 20601506</span>
+      <h1>Selamat Datang di Website Resmi <br> <span id="hero-title">SDN Cibarani 2</span></h1>
+      <p id="hero-tagline">"Belajar, Bermain, Berprestasi!" — Mewujudkan generasi cerdas, berakhlak mulia, dan kreatif di Kecamatan Cisata, Kabupaten Pandeglang.</p>
+      <div class="hero-actions">
+        <a href="#ppdb" class="btn-primary">Daftar Siswa Baru (SPMB)</a>
+        <a href="#profil" class="btn-outline">Profil Sekolah</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-val">B</div><div class="stat-lbl">Akreditasi Sekolah</div></div>
+      <div><div class="stat-val">6</div><div class="stat-lbl">Rombongan Belajar</div></div>
+      <div><div class="stat-val">Merdeka</div><div class="stat-lbl">Kurikulum Aktif</div></div>
+      <div><div class="stat-val">1985</div><div class="stat-lbl">Tahun Berdiri</div></div>
+    </div>
+  </div>
+
+  <!-- Profil & Visi Misi -->
+  <section id="profil">
+    <div class="container">
+      <h2 class="sec-title">Profil &amp; Identitas Sekolah</h2>
+      <p class="sec-sub">Informasi resmi satuan pendidikan dasar di Desa Cibarani, Kecamatan Cisata.</p>
+      <div class="grid-2">
+        <div class="card">
+          <p id="disp-desc" style="margin-bottom:18px; font-size:15px;">SD Negeri Cibarani 2 merupakan sekolah dasar negeri yang berdiri sejak 1 Desember 1985 di Kp. Cirukap, Desa Cibarani, Kecamatan Cisata, Kabupaten Pandeglang, Provinsi Banten. Sekolah menyelenggarakan pembelajaran aktif berbasis Kurikulum Merdeka.</p>
+          <div class="info-row"><span style="color:var(--muted);">NPSN</span><strong>20601506</strong></div>
+          <div class="info-row"><span style="color:var(--muted);">Status Sekolah</span><strong>Negeri</strong></div>
+          <div class="info-row"><span style="color:var(--muted);">Akreditasi</span><strong>B</strong></div>
+          <div class="info-row"><span style="color:var(--muted);">Alamat</span><strong id="disp-address" style="text-align:right; max-width:65%;">Kp. Cirukap, Desa Cibarani, Kec. Cisata, Kab. Pandeglang, Banten 42273</strong></div>
+        </div>
+        <div class="visi-box">
+          <h4>Visi Sekolah</h4>
+          <p id="disp-visi" style="font-style:italic; font-weight:600; margin-bottom:18px;">"Terwujudnya peserta didik yang beriman, bertakwa, berakhlak mulia, cerdas, terampil, kreatif, dan berprestasi."</p>
+          <h4>Misi Sekolah</h4>
+          <ul id="disp-misi"><li>Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur dalam kehidupan sehari-hari.</li><li>Melaksanakan pembelajaran aktif, kreatif, dan menyenangkan sesuai Kurikulum Merdeka.</li><li>Mengembangkan minat, bakat, dan kreativitas siswa melalui kegiatan ekstrakurikuler.</li><li>Menciptakan lingkungan sekolah yang aman, bersih, nyaman, dan ramah anak.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Berita & Pengumuman -->
+  <section id="berita" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 class="sec-title">Berita &amp; Pengumuman Terbaru</h2>
+      <p class="sec-sub">Informasi kegiatan belajar, prestasi siswa, dan agenda sekolah.</p>
+      <div class="grid-3" id="public-news-grid">
+        <div class="card">
+          <div class="news-date">2026-11-15</div>
+          <h3 style="font-size:17px; margin-bottom:8px; color:var(--primary);">Pelaksanaan Projek Penguatan Profil Pelajar Pancasila (P5)</h3>
+          <p style="font-size:14px; color:var(--muted);">Siswa-siswi SDN Cibarani 2 mengikuti kegiatan karya kreatif dan gotong royong dalam rangka penguatan karakter Profil Pelajar Pancasila.</p>
+        </div>
+      
+        <div class="card">
+          <div class="news-date">2026-11-02</div>
+          <h3 style="font-size:17px; margin-bottom:8px; color:var(--primary);">Pembiasaan Literasi Pagi Sebelum Jam Pelajaran</h3>
+          <p style="font-size:14px; color:var(--muted);">Kegiatan membaca buku cerita anak selama 15 menit setiap pagi untuk menumbuhkan minat baca siswa sejak kelas awal.</p>
+        </div>
+      
+        <div class="card">
+          <div class="news-date">2026-10-24</div>
+          <h3 style="font-size:17px; margin-bottom:8px; color:var(--primary);">Latihan Rutin Ekstrakurikuler Pramuka</h3>
+          <p style="font-size:14px; color:var(--muted);">Melatih kedisiplinan, kemandirian, dan kerja sama tim peserta didik melalui kegiatan kepramukaan di lingkungan sekolah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guru & Staf -->
+  <section id="guru">
+    <div class="container">
+      <h2 class="sec-title">Pendidik &amp; Tenaga Kependidikan</h2>
+      <p class="sec-sub">Tim pengajar berdedikasi yang membimbing siswa-siswi SDN Cibarani 2.</p>
+      <div class="grid-3" id="public-teacher-grid">
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Ani Ochtoviyani, S.Pd</h3>
+          <span class="teacher-role">Guru Kelas 1</span>
+        </div>
+      
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Yati Ruyati, S.Pd</h3>
+          <span class="teacher-role">Guru Kelas 2</span>
+        </div>
+      
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Tiya Listiyani, S.Pd</h3>
+          <span class="teacher-role">Guru Kelas 3</span>
+        </div>
+      
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Robi Binur, S.Pd</h3>
+          <span class="teacher-role">Guru Kelas 4</span>
+        </div>
+      
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Efi Hanafi, S.Pd.SD</h3>
+          <span class="teacher-role">Guru Kelas 5</span>
+        </div>
+      
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Asep Saefullah, S.S</h3>
+          <span class="teacher-role">Guru Kelas 6</span>
+        </div>
+      
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Fikri Evriyandi, S.Pd</h3>
+          <span class="teacher-role">Guru Mapel PJOK</span>
+        </div>
+      
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">Lina Herlina, S.Ag</h3>
+          <span class="teacher-role">Plt. Kepala Sekolah SDN Cibarani 2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PPDB / SPMB -->
+  <section id="ppdb">
+    <div class="container">
+      <div class="ppdb-wrap">
+        <div>
+          <span class="badge-pill">PENERIMAAN MURID BARU</span>
+          <h2 style="font-size:28px; font-weight:800; margin-bottom:12px;">SPMB / PPDB SDN Cibarani 2</h2>
+          <p id="disp-ppdb-info" style="color:#dbeafe; font-size:15px; margin-bottom:16px;">Pendaftaran peserta didik baru terbuka bagi putra-putri usia sekolah dasar di wilayah Desa Cibarani dan sekitarnya. Isi formulir di samping untuk terhubung langsung dengan panitia.</p>
+          <p style="font-size:13px; color:#bfdbfe;">Persyaratan berkas: Fotokopi Akta Kelahiran, Kartu Keluarga (KK), dan KTP Orang Tua/Wali.</p>
+        </div>
+        <div class="card" style="color:var(--text);">
+          <h3 style="font-size:18px; margin-bottom:14px; color:var(--primary);">Formulir Pendaftaran Online</h3>
+          <form onsubmit="submitPPDB(event)">
+            <div class="form-group">
+              <label>Nama Lengkap Calon Siswa</label>
+              <input type="text" id="reg-child" class="form-control" required="" placeholder="Nama sesuai akta kelahiran">
+            </div>
+            <div class="form-group">
+              <label>Tanggal Lahir Siswa</label>
+              <input type="date" id="reg-dob" class="form-control" required="">
+            </div>
+            <div class="form-group">
+              <label>Nama Orang Tua / Wali</label>
+              <input type="text" id="reg-parent" class="form-control" required="" placeholder="Nama ayah/ibu/wali">
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp Aktif</label>
+              <input type="tel" id="reg-phone" class="form-control" required="" placeholder="08xxxxxxxxxx">
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Kirim Pendaftaran ke WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container grid-3">
+      <div>
+        <h4 style="color:#fff; margin-bottom:10px;">SDN Cibarani 2</h4>
+        <p id="footer-address" style="font-size:13px; color:#94a3b8;">Kp. Cirukap, Desa Cibarani, Kec. Cisata, Kab. Pandeglang, Banten 42273</p>
+      </div>
+      <div>
+        <h4 style="color:#fff; margin-bottom:10px;">Kontak Sekolah</h4>
+        <p style="font-size:13px; color:#94a3b8;">WhatsApp: <span id="footer-wa">+6285281173515</span></p>
+        <p style="font-size:13px; color:#94a3b8;">Instagram: @sdn_cibarani2</p>
+      </div>
+      <div>
+        <h4 style="color:#fff; margin-bottom:10px;">Akses Pengelola</h4>
+        <button class="btn-admin-nav" onclick="openLoginModal()">Login Admin Website</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 SDN Cibarani 2 - Kec. Cisata, Kab. Pandeglang. Hak Cipta Dilindungi.
+    </div>
+  </footer>
+
+  <!-- Modal Login Admin -->
+  <div id="login-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="color:var(--primary); font-size:20px;">Login Admin Sekolah</h3>
+        <button onclick="closeLoginModal()" style="background:none; border:none; font-size:20px; cursor:pointer;">×</button>
+      </div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-user" class="form-control" required="" placeholder="Masukkan username">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" class="form-control" required="" placeholder="Masukkan password">
+        </div>
+        <p id="login-error" style="color:var(--danger); font-size:13px; margin-bottom:10px; display:none;">Username atau password salah!</p>
+        <button type="submit" class="btn-primary" style="width:100%;">Masuk ke Panel Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Data & Logic -->
+  <script id="site-data-script">
+    const DEFAULT_DATA = {
+  "credentials": {
+    "username": "admin_cibarani2",
+    "password": "@Cibarani02"
+  },
+  "profile": {
+    "name": "SDN Cibarani 2",
+    "tagline": "\"Belajar, Bermain, Berprestasi!\" — Mewujudkan generasi cerdas, berakhlak mulia, dan kreatif di Kecamatan Cisata, Kabupaten Pandeglang.",
+    "desc": "SD Negeri Cibarani 2 merupakan sekolah dasar negeri yang berdiri sejak 1 Desember 1985 di Kp. Cirukap, Desa Cibarani, Kecamatan Cisata, Kabupaten Pandeglang, Provinsi Banten. Sekolah menyelenggarakan pembelajaran aktif berbasis Kurikulum Merdeka.",
+    "address": "Kp. Cirukap, Desa Cibarani, Kec. Cisata, Kab. Pandeglang, Banten 42273",
+    "visi": "\"Terwujudnya peserta didik yang beriman, bertakwa, berakhlak mulia, cerdas, terampil, kreatif, dan berprestasi.\"",
+    "misi": [
+      "Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur dalam kehidupan sehari-hari.",
+      "Melaksanakan pembelajaran aktif, kreatif, dan menyenangkan sesuai Kurikulum Merdeka.",
+      "Mengembangkan minat, bakat, dan kreativitas siswa melalui kegiatan ekstrakurikuler.",
+      "Menciptakan lingkungan sekolah yang aman, bersih, nyaman, dan ramah anak."
+    ]
+  },
+  "ppdb": {
+    "wa": "6285281173515",
+    "info": "Pendaftaran peserta didik baru terbuka bagi putra-putri usia sekolah dasar di wilayah Desa Cibarani dan sekitarnya. Isi formulir di samping untuk terhubung langsung dengan panitia."
+  },
+  "news": [
+    {
+      "id": 1,
+      "title": "Pelaksanaan Projek Penguatan Profil Pelajar Pancasila (P5)",
+      "date": "2026-11-15",
+      "body": "Siswa-siswi SDN Cibarani 2 mengikuti kegiatan karya kreatif dan gotong royong dalam rangka penguatan karakter Profil Pelajar Pancasila."
+    },
+    {
+      "id": 2,
+      "title": "Pembiasaan Literasi Pagi Sebelum Jam Pelajaran",
+      "date": "2026-11-02",
+      "body": "Kegiatan membaca buku cerita anak selama 15 menit setiap pagi untuk menumbuhkan minat baca siswa sejak kelas awal."
+    },
+    {
+      "id": 3,
+      "title": "Latihan Rutin Ekstrakurikuler Pramuka",
+      "date": "2026-10-24",
+      "body": "Melatih kedisiplinan, kemandirian, dan kerja sama tim peserta didik melalui kegiatan kepramukaan di lingkungan sekolah."
+    }
+  ],
+  "teachers": [
+    {
+      "id": 1796219677969,
+      "name": "Ani Ochtoviyani, S.Pd",
+      "role": "Guru Kelas 1"
+    },
+    {
+      "id": 1796219715419,
+      "name": "Yati Ruyati, S.Pd",
+      "role": "Guru Kelas 2"
+    },
+    {
+      "id": 1796219769694,
+      "name": "Tiya Listiyani, S.Pd",
+      "role": "Guru Kelas 3"
+    },
+    {
+      "id": 1796219799965,
+      "name": "Robi Binur, S.Pd",
+      "role": "Guru Kelas 4"
+    },
+    {
+      "id": 1796219823377,
+      "name": "Efi Hanafi, S.Pd.SD",
+      "role": "Guru Kelas 5"
+    },
+    {
+      "id": 1796219857279,
+      "name": "Asep Saefullah, S.S",
+      "role": "Guru Kelas 6"
+    },
+    {
+      "id": 1796219933993,
+      "name": "Fikri Evriyandi, S.Pd",
+      "role": "Guru Mapel PJOK"
+    },
+    {
+      "id": 1796220005121,
+      "name": "Lina Herlina, S.Ag",
+      "role": "Plt. Kepala Sekolah SDN Cibarani 2"
+    }
+  ],
+  "registrants": []
+};
+
+    const STORAGE_KEY = "sdn_cibarani2_web_v2";
+    let siteData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let isLoggedIn = false;
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+    }
+
+    function renderSite() {
+      // Profil
+      document.getElementById("disp-school-name").textContent = siteData.profile.name.toUpperCase();
+      document.getElementById("hero-title").textContent = siteData.profile.name;
+      document.getElementById("hero-tagline").textContent = siteData.profile.tagline;
+      document.getElementById("disp-desc").textContent = siteData.profile.desc;
+      document.getElementById("disp-address").textContent = siteData.profile.address;
+      document.getElementById("footer-address").textContent = siteData.profile.address;
+      document.getElementById("disp-visi").textContent = siteData.profile.visi;
+
+      const misiUl = document.getElementById("disp-misi");
+      misiUl.innerHTML = siteData.profile.misi.map(m => `<li>${m}</li>`).join("");
+
+      // PPDB
+      document.getElementById("disp-ppdb-info").textContent = siteData.ppdb.info;
+      document.getElementById("footer-wa").textContent = "+" + siteData.ppdb.wa;
+
+      // Berita Publik
+      const newsGrid = document.getElementById("public-news-grid");
+      newsGrid.innerHTML = siteData.news.map(n => `
+        <div class="card">
+          <div class="news-date">${n.date}</div>
+          <h3 style="font-size:17px; margin-bottom:8px; color:var(--primary);">${n.title}</h3>
+          <p style="font-size:14px; color:var(--muted);">${n.body}</p>
+        </div>
+      `).join("");
+
+      // Guru Publik
+      const teacherGrid = document.getElementById("public-teacher-grid");
+      teacherGrid.innerHTML = siteData.teachers.map(t => `
+        <div class="card">
+          <h3 style="font-size:17px; color:var(--text);">${t.name}</h3>
+          <span class="teacher-role">${t.role}</span>
+        </div>
+      `).join("");
+
+      if (isLoggedIn) renderAdminLists();
+    }
+
+    function renderAdminLists() {
+      document.getElementById("logged-user-label").textContent = siteData.credentials.username;
+      document.getElementById("edit-name").value = siteData.profile.name;
+      document.getElementById("edit-tagline").value = siteData.profile.tagline;
+      document.getElementById("edit-desc").value = siteData.profile.desc;
+      document.getElementById("edit-address").value = siteData.profile.address;
+      document.getElementById("edit-visi").value = siteData.profile.visi;
+      document.getElementById("edit-misi").value = siteData.profile.misi.join("\n");
+      document.getElementById("edit-wa").value = siteData.ppdb.wa;
+      document.getElementById("edit-ppdb-info").value = siteData.ppdb.info;
+      document.getElementById("new-username").value = siteData.credentials.username;
+
+      // Admin News
+      document.getElementById("admin-news-list").innerHTML = siteData.news.map(n => `
+        <div class="list-item-admin">
+          <div><strong>${n.title}</strong><br><small style="color:var(--muted);">${n.date}</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteNews(${n.id})">Hapus</button>
+        </div>
+      `).join("") || "<p style='font-size:13px; color:var(--muted);'>Belum ada berita.</p>";
+
+      // Admin Teachers
+      document.getElementById("admin-teacher-list").innerHTML = siteData.teachers.map(t => `
+        <div class="list-item-admin">
+          <div><strong>${t.name}</strong><br><small style="color:var(--muted);">${t.role}</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteTeacher(${t.id})">Hapus</button>
+        </div>
+      `).join("") || "<p style='font-size:13px; color:var(--muted);'>Belum ada data guru.</p>";
+
+      // Admin Registrants
+      document.getElementById("admin-registrants-list").innerHTML = siteData.registrants.map((r, idx) => `
+        <div class="list-item-admin">
+          <div><strong>${r.child}</strong> (${r.dob})<br><small>Ortu: ${r.parent} • WA: ${r.phone}</small></div>
+          <button class="btn-sm btn-danger" onclick="deleteRegistrant(${idx})">Hapus</button>
+        </div>
+      `).join("") || "<p style='font-size:13px; color:var(--muted);'>Belum ada pendaftar baru.</p>";
+    }
+
+    // Auth Logic
+    function openLoginModal() {
+      if (isLoggedIn) {
+        document.getElementById("admin-panel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("login-error").style.display = "none";
+      document.getElementById("login-modal").classList.add("active");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("login-modal").classList.remove("active");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("login-user").value.trim();
+      const p = document.getElementById("login-pass").value;
+      if (u === siteData.credentials.username && p === siteData.credentials.password) {
+        isLoggedIn = true;
+        closeLoginModal();
+        document.getElementById("admin-panel").classList.add("active");
+        document.getElementById("nav-admin-btn").textContent = "Panel Admin Aktif";
+        renderAdminLists();
+        document.getElementById("admin-panel").scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("login-error").style.display = "block";
+      }
+    }
+
+    function logoutAdmin() {
+      isLoggedIn = false;
+      document.getElementById("admin-panel").classList.remove("active");
+      document.getElementById("nav-admin-btn").textContent = "Login Admin";
+      document.getElementById("login-user").value = "";
+      document.getElementById("login-pass").value = "";
+    }
+
+    function updateCredentials() {
+      const nu = document.getElementById("new-username").value.trim();
+      const np = document.getElementById("new-password").value;
+      const cp = document.getElementById("confirm-password").value;
+      if (!nu || np.length < 6) {
+        alert("Username tidak boleh kosong dan password minimal 6 karakter.");
+        return;
+      }
+      if (np !== cp) {
+        alert("Konfirmasi password baru tidak cocok.");
+        return;
+      }
+      siteData.credentials.username = nu;
+      siteData.credentials.password = np;
+      saveToStorage();
+      document.getElementById("new-password").value = "";
+      document.getElementById("confirm-password").value = "";
+      renderAdminLists();
+      alert("Username dan password berhasil diperbarui! Jangan lupa klik 'Unduh HTML Terbaru' jika ingin menyimpannya ke file.");
+    }
+
+    // Tabs & CRUD
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function saveProfileData() {
+      siteData.profile.name = document.getElementById("edit-name").value.trim() || siteData.profile.name;
+      siteData.profile.tagline = document.getElementById("edit-tagline").value.trim();
+      siteData.profile.desc = document.getElementById("edit-desc").value.trim();
+      siteData.profile.address = document.getElementById("edit-address").value.trim();
+      siteData.profile.visi = document.getElementById("edit-visi").value.trim();
+      siteData.profile.misi = document.getElementById("edit-misi").value.split("\n").map(s => s.trim()).filter(Boolean);
+      saveToStorage();
+      renderSite();
+      alert("Profil sekolah berhasil diperbarui!");
+    }
+
+    function addNews() {
+      const title = document.getElementById("news-title").value.trim();
+      const date = document.getElementById("news-date").value || new Date().toISOString().slice(0,10);
+      const body = document.getElementById("news-body").value.trim();
+      if (!title || !body) return alert("Judul dan isi berita wajib diisi.");
+      siteData.news.unshift({ id: Date.now(), title, date, body });
+      document.getElementById("news-title").value = "";
+      document.getElementById("news-body").value = "";
+      saveToStorage();
+      renderSite();
+    }
+
+    function deleteNews(id) {
+      siteData.news = siteData.news.filter(n => n.id !== id);
+      saveToStorage();
+      renderSite();
+    }
+
+    function addTeacher() {
+      const name = document.getElementById("teacher-name").value.trim();
+      const role = document.getElementById("teacher-role").value.trim();
+      if (!name || !role) return alert("Nama dan jabatan wajib diisi.");
+      siteData.teachers.push({ id: Date.now(), name, role });
+      document.getElementById("teacher-name").value = "";
+      document.getElementById("teacher-role").value = "";
+      saveToStorage();
+      renderSite();
+    }
+
+    function deleteTeacher(id) {
+      siteData.teachers = siteData.teachers.filter(t => t.id !== id);
+      saveToStorage();
+      renderSite();
+    }
+
+    function savePPDBSettings() {
+      siteData.ppdb.wa = document.getElementById("edit-wa").value.replace(/\D/g, "") || siteData.ppdb.wa;
+      siteData.ppdb.info = document.getElementById("edit-ppdb-info").value.trim();
+      saveToStorage();
+      renderSite();
+      alert("Pengaturan PPDB berhasil disimpan!");
+    }
+
+    function deleteRegistrant(idx) {
+      siteData.registrants.splice(idx, 1);
+      saveToStorage();
+      renderAdminLists();
+    }
+
+    function submitPPDB(e) {
+      e.preventDefault();
+      const child = document.getElementById("reg-child").value.trim();
+      const dob = document.getElementById("reg-dob").value;
+      const parent = document.getElementById("reg-parent").value.trim();
+      const phone = document.getElementById("reg-phone").value.trim();
+
+      siteData.registrants.unshift({ child, dob, parent, phone });
+      saveToStorage();
+      if (isLoggedIn) renderAdminLists();
+
+      const msg = encodeURIComponent(
+        `Halo Panitia SPMB/PPDB ${siteData.profile.name}, saya ingin mendaftarkan calon siswa baru:\n` +
+        `• Nama Anak: ${child}\n` +
+        `• Tanggal Lahir: ${dob}\n` +
+        `• Nama Orang Tua/Wali: ${parent}\n` +
+        `• No. HP/WA: ${phone}`
+      );
+      window.open(`https://wa.me/${siteData.ppdb.wa}?text=${msg}`, "_blank");
+      e.target.reset();
+    }
+
+    function downloadUpdatedHTML() {
+      const docClone = document.documentElement.cloneNode(true);
+      const panel = docClone.querySelector("#admin-panel");
+      if (panel) panel.classList.remove("active");
+      const modal = docClone.querySelector("#login-modal");
+      if (modal) modal.classList.remove("active");
+      const navBtn = docClone.querySelector("#nav-admin-btn");
+      if (navBtn) navBtn.textContent = "Login Admin";
+
+      const scriptTag = docClone.querySelector("#site-data-script");
+      const serialized = JSON.stringify(siteData, null, 2);
+      scriptTag.textContent = scriptTag.textContent.replace(
+        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
+        `const DEFAULT_DATA = ${serialized};`
+      );
+
+      const blob = new Blob(["<!DOCTYPE html>\n" + docClone.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    renderSite();
+  </script>
+
+
+</body></html>
